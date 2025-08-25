@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+backend/venv/
+
+# JSON data file (optional, if you don't want to push notes)
+notes.json
+
+# IDEs and OS files
+*.idea/
+.vscode/
+.DS_Store
+
+# Environment variables
+.env

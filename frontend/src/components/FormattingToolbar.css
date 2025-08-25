@@ -1,0 +1,27 @@
+.formatting-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px auto;
+  justify-content: center;
+}
+
+.formatting-toolbar button,
+.formatting-toolbar select,
+.formatting-toolbar input[type="color"] {
+  padding: 6px 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: #f4f4f4;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.formatting-toolbar button:hover,
+.formatting-toolbar select:hover,
+.formatting-toolbar input[type="color"]:hover {
+  background-color: #e0f7fa;
+  border-color: teal;
+}
