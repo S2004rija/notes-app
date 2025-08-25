@@ -4,11 +4,9 @@ from datetime import datetime
 import uuid
 import json
 import os
-import openai
 
 app = Flask(__name__)
 CORS(app)
-openai.api_key = os.getenv("OPENAI_API_KEY")
 
 DATA_FILE = 'notes.json'
 
@@ -68,25 +66,6 @@ def delete_all_notes():
     notes = []
     save_notes(notes)
     return jsonify({"message": "All notes deleted"}), 200
-
-@app.route("/api/chat", methods=["POST"])
-def chat():
-    data = request.get_json()
-    message = data.get("message", "")
-
-    try:
-        response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo",  # or gpt-4 if available
-            messages=[{"role": "user", "content": message}],
-            temperature=0.7,
-        )
-
-        reply = response.choices[0].message.content
-        return jsonify({"reply": reply})
-    except Exception as e:
-        print("Chatbot error:", e)
-        return jsonify({"reply": "Sorry, something went wrong."}), 500
-
 
 
 if __name__ == '__main__':
