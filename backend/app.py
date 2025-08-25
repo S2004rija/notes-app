@@ -8,7 +8,7 @@ import openai
 
 app = Flask(__name__)
 CORS(app)
-openai.api_key = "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"
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
 DATA_FILE = 'notes.json'
 
