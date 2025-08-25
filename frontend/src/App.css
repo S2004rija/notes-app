@@ -1,0 +1,323 @@
+/* ==== Global Styles ==== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}
+
+.App {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==== Theme Controls ==== */
+.theme-controls {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 10;
+  gap: 0.5rem;
+}
+
+.toggle-theme,
+.theme-selector {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background-color: #fefefe;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+}
+
+body.dark-mode .toggle-theme,
+body.dark-mode .theme-selector {
+  background-color: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+/* ==== TAB Navigation ==== */
+.tab-bar {
+  display: flex;
+  justify-content: center;
+  margin: 1rem auto;
+  gap: 1rem;
+  z-index: 3;
+}
+
+.tab-bar button {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid #888;
+  background-color: #f5f5f5;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab-bar button.active {
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  color: white;
+  border: none;
+}
+
+/* ==== Suite (Content Container) ==== */
+.suite {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  z-index: 2;
+  position: relative;
+}
+
+body.dark-mode .suite {
+  background: rgba(30, 30, 30, 0.85);
+  color: #eee;
+}
+
+/* ==== Floating Dots ==== */
+.floating-dots {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==== Formatting Toolbar ==== */
+.formatting-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px auto;
+  justify-content: center;
+  z-index: 5;
+  position: relative;
+}
+
+.formatting-toolbar button,
+.formatting-toolbar select,
+.formatting-toolbar input[type="color"] {
+  padding: 6px 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: #f4f4f4;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.formatting-toolbar button:hover,
+.formatting-toolbar select:hover,
+.formatting-toolbar input[type="color"]:hover {
+  background-color: #e0f7fa;
+  border-color: teal;
+}
+
+body.dark-mode .formatting-toolbar button,
+body.dark-mode .formatting-toolbar select,
+body.dark-mode .formatting-toolbar input[type="color"] {
+  background: #444;
+  border-color: #888;
+  color: #eee;
+}
+
+/* ===================== */
+/* 🌈 DEFAULT THEME      */
+/* ===================== */
+body.default-theme {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: rainbowShift 15s ease infinite;
+}
+
+.default-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: repeating-radial-gradient(circle, rgba(255,255,255,0.1), transparent 40px);
+  animation: shimmer 12s linear infinite;
+}
+
+/* ===================== */
+/* ☁️ CLOUDY THEME       */
+/* ===================== */
+body.cloudy-theme {
+  background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+  overflow: hidden;
+}
+
+.cloudy-animation {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cloudy-animation::before,
+.cloudy-animation::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, #ffffff33 20%, transparent 60%),
+              radial-gradient(circle at 70% 70%, #ffffff22 20%, transparent 60%);
+  animation: driftClouds 60s linear infinite;
+  opacity: 0.4;
+}
+
+/* ===================== */
+/* 🌄 AURORA THEME       */
+/* ===================== */
+body.aurora-theme {
+  background: linear-gradient(135deg, #2c3e50, #4ca1af, #a044ff);
+  background-size: 300% 300%;
+  animation: auroraShift 20s ease infinite;
+}
+
+.aurora-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    60deg,
+    rgba(102,255,255,0.2),
+    rgba(153,51,255,0.2),
+    rgba(255,255,255,0.1)
+  );
+  background-size: 200% 200%;
+  animation: auroraWaves 12s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* ===================== */
+/* 🌌 GALAXY THEME       */
+/* ===================== */
+body.galaxy-theme {
+  background: radial-gradient(ellipse at bottom, #0d0d2b 0%, #1e1e2f 100%);
+  overflow: hidden;
+}
+
+.galaxy-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.twinkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+.comet {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  top: 0;
+  animation: cometMove 5s linear infinite;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: shootingStar 5s linear infinite;
+}
+
+/* ===================== */
+/* 🌕 MOONLIGHT THEME    */
+/* ===================== */
+body.moonlight-theme {
+  background: linear-gradient(135deg, #f0f0f0, #dcdcdc);
+}
+
+.moonlight-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle, #ffffff33 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: shimmer 30s linear infinite;
+  pointer-events: none;
+}
+
+/* ==== Keyframes ==== */
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes driftClouds {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-25%, -25%); }
+}
+
+@keyframes auroraShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes auroraWaves {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes cometMove {
+  0% { top: -10%; left: -10%; opacity: 1; }
+  100% { top: 120%; left: 120%; opacity: 0; }
+}
+
+@keyframes shootingStar {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(200px) scale(0.5); opacity: 0; }
+}
